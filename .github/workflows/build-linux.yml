@@ -33,4 +33,3 @@ jobs:
           name: yorupq-linux-x86_64
           path: target/release/yorupq-linux
           retention-days: 30
-          
