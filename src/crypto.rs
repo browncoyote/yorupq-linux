@@ -8,7 +8,7 @@ use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use hkdf::Hkdf;
 use ml_kem::{
     kem::{Decapsulate, Encapsulate},
-    Ciphertext, Encoded, EncodedSizeUser, KemCore, MlKem768, MlKem768Params,
+    Ciphertext, Encoded, EncodedSizeUser, KemCore, MlKem768,
 };
 use rand::{rngs::OsRng, RngCore};
 use sha2::{Digest, Sha256};

@@ -1,4 +1,4 @@
-use eframe::egui::{self, Color32, CornerRadius, Stroke, Visuals};
+use eframe::egui::{self, Color32, Rounding, Stroke, Visuals};
 
 pub struct TokyoNight;
 
@@ -31,21 +31,21 @@ pub fn apply_tokyo_night(ctx: &egui::Context) {
     visuals.widgets.noninteractive.bg_fill = TokyoNight::STORM;
     visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, TokyoNight::BORDER);
     visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, TokyoNight::FG);
-    visuals.widgets.noninteractive.corner_radius = CornerRadius::same(10);
+    visuals.widgets.noninteractive.rounding = Rounding::same(10.0);
 
     visuals.widgets.inactive.bg_fill = TokyoNight::SURFACE_HIGH;
     visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, TokyoNight::BORDER);
     visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, TokyoNight::FG);
-    visuals.widgets.inactive.corner_radius = CornerRadius::same(10);
+    visuals.widgets.inactive.rounding = Rounding::same(10.0);
 
     visuals.widgets.hovered.bg_fill = TokyoNight::SURFACE_HIGH;
     visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, TokyoNight::BLUE);
     visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, TokyoNight::FG);
-    visuals.widgets.hovered.corner_radius = CornerRadius::same(10);
+    visuals.widgets.hovered.rounding = Rounding::same(10.0);
 
     visuals.widgets.active.bg_fill = TokyoNight::BLUE;
     visuals.widgets.active.fg_stroke = Stroke::new(1.0, TokyoNight::BG);
-    visuals.widgets.active.corner_radius = CornerRadius::same(10);
+    visuals.widgets.active.rounding = Rounding::same(10.0);
 
     ctx.set_visuals(visuals);
 }

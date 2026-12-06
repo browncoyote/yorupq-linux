@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::sync::mpsc::{self, Receiver, Sender};
 
 use chrono::{DateTime, Local};
-use eframe::egui::{self, Align, CornerRadius, Frame, Layout, Margin, RichText, Stroke, Vec2};
+use eframe::egui::{self, Align, Frame, Layout, Margin, RichText, Rounding, Stroke, Vec2};
 use uuid::Uuid;
 
 use crate::crypto::{
@@ -458,8 +458,8 @@ impl YoruPqApp {
                     Frame::none()
                         .fill(TokyoNight::STORM)
                         .stroke(Stroke::new(1.0, TokyoNight::BORDER))
-                        .corner_radius(CornerRadius::same(16))
-                        .inner_margin(Margin::same(24))
+                        .rounding(Rounding::same(16.0))
+                        .inner_margin(Margin::same(24.0))
                         .show(ui, |ui| {
                             ui.set_width(420.0);
                             ui.label(
@@ -522,7 +522,7 @@ impl YoruPqApp {
                             )
                             .fill(TokyoNight::BLUE)
                             .min_size(Vec2::new(420.0, 40.0))
-                            .corner_radius(CornerRadius::same(10));
+                            .rounding(Rounding::same(10.0));
 
                             if ui.add(btn).clicked() && !self.relay_url.trim().is_empty() {
                                 self.create_identity_and_connect(ctx);
@@ -557,7 +557,7 @@ impl YoruPqApp {
             .frame(
                 Frame::none()
                     .fill(TokyoNight::STORM)
-                    .inner_margin(Margin::symmetric(16, 10))
+                    .inner_margin(Margin::symmetric(16.0, 10.0))
                     .stroke(Stroke::new(1.0, TokyoNight::BORDER)),
             )
             .show(ctx, |ui| {
@@ -610,7 +610,7 @@ impl YoruPqApp {
             .frame(
                 Frame::none()
                     .fill(TokyoNight::BG)
-                    .inner_margin(Margin::same(12))
+                    .inner_margin(Margin::same(12.0))
                     .stroke(Stroke::new(1.0, TokyoNight::BORDER)),
             )
             .show(ctx, |ui| {
@@ -658,8 +658,8 @@ impl YoruPqApp {
                                 TokyoNight::STORM
                             })
                             .stroke(Stroke::new(1.0, border_color))
-                            .corner_radius(CornerRadius::same(10))
-                            .inner_margin(Margin::same(10))
+                            .rounding(Rounding::same(10.0))
+                            .inner_margin(Margin::same(10.0))
                             .show(ui, |ui| {
                                 ui.set_width(ui.available_width());
                                 ui.horizontal(|ui| {
@@ -735,7 +735,7 @@ impl YoruPqApp {
         let peer_opt = selected_id.as_ref().and_then(|id| self.peers.get(id).cloned());
 
         egui::CentralPanel::default()
-            .frame(Frame::none().fill(TokyoNight::BG).inner_margin(Margin::same(14)))
+            .frame(Frame::none().fill(TokyoNight::BG).inner_margin(Margin::same(14.0)))
             .show(ctx, |ui| {
                 let Some(peer) = peer_opt else {
                     ui.centered_and_justified(|ui| {
@@ -752,8 +752,8 @@ impl YoruPqApp {
                 Frame::none()
                     .fill(TokyoNight::STORM)
                     .stroke(Stroke::new(1.0, TokyoNight::BORDER))
-                    .corner_radius(CornerRadius::same(10))
-                    .inner_margin(Margin::symmetric(14, 10))
+                    .rounding(Rounding::same(10.0))
+                    .inner_margin(Margin::symmetric(14.0, 10.0))
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.vertical(|ui| {
@@ -850,8 +850,8 @@ impl YoruPqApp {
                                         Frame::none()
                                             .fill(bg)
                                             .stroke(Stroke::new(1.0, border))
-                                            .corner_radius(CornerRadius::same(12))
-                                            .inner_margin(Margin::symmetric(12, 8))
+                                            .rounding(Rounding::same(12.0))
+                                            .inner_margin(Margin::symmetric(12.0, 8.0))
                                             .show(ui, |ui| {
                                                 ui.set_max_width(480.0);
                                                 ui.label(
@@ -949,8 +949,8 @@ impl YoruPqApp {
                             Frame::none()
                                 .fill(TokyoNight::BG)
                                 .stroke(Stroke::new(1.0, TokyoNight::BORDER))
-                                .corner_radius(CornerRadius::same(8))
-                                .inner_margin(Margin::same(12))
+                                .rounding(Rounding::same(8.0))
+                                .inner_margin(Margin::same(12.0))
                                 .show(ui, |ui| {
                                     ui.label(
                                         RichText::new(&peer.safety_number)
